@@ -1,0 +1,169 @@
+body
+{
+font-family: Arial, sans-serif;
+/* Une police lisible */
+background-color:#f4f4f4;
+/* Un gris très clair pour le fond */
+color: #333333;
+/* Un gris foncé pour le texte principal */
+margin:0;
+/* Pas de marge par défaut sur le corps */
+padding:0;
+/* Pas de padding par défaut sur le corps */
+line-height:1.6;
+/* Améliore la lisibilité en espaçant les lignes de texte */
+}
+
+.chat-container /* Espace discution avec l'IA*/
+{
+width: 80%;/* Prend 80% de la largeur du parent */
+max-width: 700px;/* Mais pas plus de 700px */
+margin:30px auto;/* Centre horizontalement et espace verticalement */
+background-color:#ffffff;/* Fond blanc pour le conteneur */
+padding: 20px;/* Espace interne de 20px */
+border: 1px solid#dddddd;/* Bordure fine et claire */
+box-shadow: 0 0 10px rgba(0,0,0,0.1);/* Une ombre légère */
+border-radius:8px; /* Coins légèrement arrondis */
+}
+
+#chat-form /*Apparence de l'historique de discution */
+{
+    display: flex; /*rend le conteneur flexible */
+    margin-top: 20px; /*Espace au-dessus de la zone de saisie */
+}
+
+#user-input /* Espace où l'on écrit les requêtes à l'IA */
+{
+    flex-grow: 1; /*Prend l'espace disponible */
+    padding : 10px; /* Espace interne */
+    border: 1px solid #ccc; /*Bordure simple */
+    border-radius: 4px /* Coins légèrement arrondis */
+    margin-right: 10px; /* Espace à droite pour le bouton */
+    font-size: 16px; /* Taille de police */
+}
+
+#bouton {
+    background-color: #007bff; /* Couleur bleue vive */
+    color: white; /*Texte blanc */
+    border: none; /*Pas de bordure*/
+    padding: 10px 15px; /*Espace interne */
+    border-radius: 4px; /*Coins arrondis */
+    cursor: pointer; /*Indique que le bouton est cliquable */
+    font-size: 16px; /* Taille de police */
+}
+
+#bouton:hover {
+    background-color: #0056b3; /* Un bleu plus foncé au survol du bouton */
+}
+
+@media (max-width:768px) {
+    h1 {
+        font-size: 28px;
+    }
+
+    .chat-container {
+        width: 95%;
+        margin: 20px auto;
+        padding: 15px;
+    }
+
+    .message {
+        max-width: 85%;
+        padding: 10px 15px;
+        font-size: 14px;
+    }
+
+    #user-input,
+    #bouton {
+        padding: 10px 12px;
+        font-size: 15px;
+    }
+}
+
+@media (max-width:480px) {
+    h1{
+        font-size: 22px;
+    }
+
+    .chat-container{
+        width: 100%;
+        margin: 0;
+        padding: 10px;
+        border-radius: 0;
+        box-shadow: none;
+    }
+
+    .message{
+        max-width: 90%;
+        font-size: 13px;
+        padding: 8px 12px;
+        border-radius: 15px;
+    }
+
+    #chat-form{
+        flex-direction: column;
+        padding: 8px;
+    }
+
+    #user-input{
+    margin-right: 0;
+    margin-bottom: 8px;
+    width: 100%;
+    }
+
+    #bouton{
+        width: 100%;
+    }
+}
+
+.reset-button{
+    background-color: var(--reset-button-bg,#f44336);
+    color: var(--reset-button-text, white);
+    border: none;
+    padding: 10px 20px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 16px;
+    margin-bottom: 15px;
+    transition: background-color 0.2s ease, transform 0.1s ease;
+    align-self: flex-start;
+}
+
+.reset-button:hover{
+    background-color: var(--reset-button-hover-bg,#d32f2f);
+    transform: translateY(-1px);
+}
+
+/* Classe pour cacher le loader */
+.loader-hidden {
+    display: none !important; /* !important assure que cette règle prévaut */
+}
+
+#loader {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 15px 0;
+    color: var(--loader-text-color, #777777);
+    font-style: italic;
+    font-size: 14px;
+    margin-top: 10px;
+}
+
+.spinner {
+    width: 24px;
+    height: 24;
+    border: 3px solid rgba(0,0,0,0.1);
+    border-left-color: var(--spinner-active-color, #007bff);
+    border-radius: 50%; /*Pour une forme de texte */
+    animation: spinAnimation 0.8s linear infinite; /*Animation de rotation*/
+    margin-right: 10 px; /*Espace entre le spinner et le texte */
+}
+@keyframes spinAnimation {
+    0% {
+        transform: rotate(0deg);
+    }
+    100% {
+        transform: rotate(360deg);
+    }
+}
